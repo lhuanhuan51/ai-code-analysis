@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI代码分析平台</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 顶部导航栏 -->
+        <header class="navbar">
+            <div class="navbar-brand">
+                <i class="fas fa-code"></i>
+                <span>AI代码分析平台</span>
+            </div>
+            <nav class="navbar-menu">
+                <a href="#" class="nav-item active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> 控制台
+                </a>
+                <a href="#" class="nav-item" data-page="projects">
+                    <i class="fas fa-project-diagram"></i> 项目管理
+                </a>
+                <a href="#" class="nav-item" data-page="analysis">
+                    <i class="fas fa-robot"></i> AI分析
+                </a>
+                <a href="#" class="nav-item" data-page="chat">
+                    <i class="fas fa-comments"></i> 聊天会话
+                </a>
+                <a href="#" class="nav-item" data-page="config">
+                    <i class="fas fa-cog"></i> 配置中心
+                </a>
+            </nav>
+            <div class="navbar-user">
+                <div class="user-info">
+                    <span class="username" id="username">管理员</span>
+                    <span class="role" id="user-role">admin</span>
+                </div>
+                <button class="btn btn-outline" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i> 退出
+                </button>
+            </div>
+        </header>
+
+        <!-- 主要内容区域 -->
+        <main class="main-content">
+            <!-- 控制台页面 -->
+            <div id="page-dashboard" class="page active">
+                <div class="page-header">
+                    <h1>控制台</h1>
+                    <p>欢迎使用AI代码分析平台</p>
+                </div>
+                
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-project-diagram"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-projects">0</h3>
+                            <p>项目总数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-sessions">0</h3>
+                            <p>聊天会话</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-analyses">0</h3>
+                            <p>分析次数</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="stat-users">0</h3>
+                            <p>用户数量</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-content">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>快速开始</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="quick-actions">
+                                <button class="btn btn-primary" id="btn-new-project">
+                                    <i class="fas fa-plus"></i> 新建项目
+                                </button>
+                                <button class="btn btn-secondary" id="btn-new-chat">
+                                    <i class="fas fa-comment-dots"></i> 开始对话
+                                </button>
+                                <button class="btn btn-secondary" id="btn-upload-image">
+                                    <i class="fas fa-image"></i> 图片分析
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>最近活动</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="activity-list" id="activity-list">
+                                <!-- 动态加载 -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 项目管理页面 -->
+            <div id="page-projects" class="page">
+                <div class="page-header">
+                    <h1>项目管理</h1>
+                    <button class="btn btn-primary" id="btn-add-project">
+                        <i class="fas fa-plus"></i> 添加项目
+                    </button>
+                </div>
+                
+                <div class="projects-grid" id="projects-grid">
+                    <!-- 动态加载项目列表 -->
+                </div>
+            </div>
+
+            <!-- AI分析页面 -->
+            <div id="page-analysis" class="page">
+                <div class="page-header">
+                    <h1>AI分析</h1>
+                </div>
+                
+                <div class="analysis-container">
+                    <div class="analysis-sidebar">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>分析配置</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="form-group">
+                                    <label>选择项目</label>
+                                    <select id="analysis-project" class="form-control">
+                                        <option value="">请选择项目</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>AI引擎</label>
+                                    <select id="analysis-engine" class="form-control">
+                                        <option value="claude">Claude</option>
+                                        <option value="kimi">Kimi</option>
+                                        <option value="gemini">Gemini</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>分析类型</label>
+                                    <select id="analysis-type" class="form-control">
+                                        <option value="code">代码分析</option>
+                                        <option value="security">安全审查</option>
+                                        <option value="performance">性能优化</option>
+                                        <option value="quality">代码质量</option>
+                                    </select>
+                                </div>
+                                <button class="btn btn-primary btn-block" id="btn-start-analysis">
+                                    <i class="fas fa-play"></i> 开始分析
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="analysis-main">
+                        <div class="card">
+                            <div class="card-header">
+                                <h3>分析结果</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="analysis-result" id="analysis-result">
+                                    <div class="placeholder">
+                                        <i class="fas fa-robot"></i>
+                                        <p>选择项目并开始分析</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 聊天会话页面 -->
+            <div id="page-chat" class="page">
+                <div class="page-header">
+                    <h1>聊天会话</h1>
+                </div>
+                
+                <div class="chat-container">
+                    <div class="chat-sidebar">
+                        <div class="chat-sidebar-header">
+                            <button class="btn btn-primary btn-sm" id="btn-new-chat">
+                                <i class="fas fa-plus"></i> 新建对话
+                            </button>
+                            <select class="form-control form-control-sm" id="chat-project-select">
+                                <option value="">选择项目仓库</option>
+                            </select>
+                        </div>
+                        <div class="chat-sessions" id="chat-sessions">
+                            <!-- 动态加载会话列表 -->
+                        </div>
+                    </div>
+                    
+                    <div class="chat-main">
+                        <div class="chat-main-header" id="chat-main-header" style="display: none;">
+                            <div class="chat-project-info">
+                                <i class="fas fa-folder"></i>
+                                <span id="chat-current-project">未选择项目</span>
+                            </div>
+                            <div class="chat-engine-select">
+                                <label>AI引擎:</label>
+                                <select class="form-control form-control-sm" id="chat-engine-select">
+                                    <option value="claude">Claude</option>
+                                    <option value="kimi">Kimi</option>
+                                    <option value="gemini">Gemini</option>
+                                    <option value="mimo" selected>Mimo</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-messages" id="chat-messages">
+                            <div class="chat-welcome" id="chat-welcome">
+                                <div class="chat-welcome-icon">
+                                    <i class="fas fa-robot"></i>
+                                </div>
+                                <h2>AI代码分析助手</h2>
+                                <p>选择一个项目仓库开始对话，我可以帮助您分析代码、解答问题、优化性能等。</p>
+                                <div class="chat-welcome-tips">
+                                    <div class="tip-item">
+                                        <i class="fas fa-code"></i>
+                                        <span>代码分析与审查</span>
+                                    </div>
+                                    <div class="tip-item">
+                                        <i class="fas fa-bug"></i>
+                                        <span>Bug定位与修复</span>
+                                    </div>
+                                    <div class="tip-item">
+                                        <i class="fas fa-lightbulb"></i>
+                                        <span>架构设计建议</span>
+                                    </div>
+                                    <div class="tip-item">
+                                        <i class="fas fa-book"></i>
+                                        <span>代码文档生成</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input">
+                            <div class="input-tools">
+                                <button class="btn btn-icon" id="btn-attach-file" title="附件">
+                                    <i class="fas fa-paperclip"></i>
+                                </button>
+                                <button class="btn btn-icon" id="btn-attach-image" title="图片">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                            </div>
+                            <textarea id="chat-input-text" placeholder="输入您的问题..." rows="1"></textarea>
+                            <button class="btn btn-primary" id="btn-send-message">
+                                <i class="fas fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 配置中心页面 -->
+            <div id="page-config" class="page">
+                <div class="page-header">
+                    <h1>配置中心</h1>
+                </div>
+                
+                <div class="config-tabs">
+                    <button class="tab-btn active" data-tab="projects-config">项目配置</button>
+                    <button class="tab-btn" data-tab="ai-config">AI配置</button>
+                    <button class="tab-btn" data-tab="feishu-config">飞书配置</button>
+                    <button class="tab-btn" data-tab="system-config">系统配置</button>
+                </div>
+                
+                <div class="config-content">
+                    <div id="tab-projects-config" class="tab-content active">
+                        <!-- 项目配置内容 -->
+                    </div>
+                    <div id="tab-ai-config" class="tab-content">
+                        <!-- AI配置内容 -->
+                    </div>
+                    <div id="tab-feishu-config" class="tab-content">
+                        <!-- 飞书配置内容 -->
+                    </div>
+                    <div id="tab-system-config" class="tab-content">
+                        <!-- 系统配置内容 -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 模态框 -->
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 id="modal-title">模态框标题</h2>
+                    <button class="modal-close" id="modal-close">&times;</button>
+                </div>
+                <div class="modal-body" id="modal-body">
+                    <!-- 动态内容 -->
+                </div>
+                <div class="modal-footer" id="modal-footer">
+                    <button class="btn btn-secondary" id="modal-cancel">取消</button>
+                    <button class="btn btn-primary" id="modal-confirm">确认</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 通知 -->
+        <div class="notifications" id="notifications"></div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/projects.js"></script>
+    <script src="js/analysis.js"></script>
+    <script src="js/config.js"></script>
+</body>
+</html>
