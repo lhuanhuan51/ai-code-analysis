@@ -444,8 +444,7 @@ export class ChatService {
         
         // 2. 读取关键文件内容
         const keyFiles = blobFiles
-          .filter(f => this.isKeyFile(f.path) && f.content && f.content.trim().length > 0)
-          .slice(0, 20);
+          .filter(f => this.isKeyFile(f.path) && f.content && f.content.trim().length > 0);
 
         this.logger.log(`匹配到关键文件: ${keyFiles.length} 个`);
         if (keyFiles.length > 0) {

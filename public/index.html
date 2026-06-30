@@ -22,9 +22,7 @@
                 <a href="#" class="nav-item" data-page="projects">
                     <i class="fas fa-project-diagram"></i> 项目管理
                 </a>
-                <a href="#" class="nav-item" data-page="analysis">
-                    <i class="fas fa-robot"></i> AI分析
-                </a>
+
                 <a href="#" class="nav-item" data-page="chat">
                     <i class="fas fa-comments"></i> 聊天会话
                 </a>
@@ -138,66 +136,7 @@
                 </div>
             </div>
 
-            <!-- AI分析页面 -->
-            <div id="page-analysis" class="page">
-                <div class="page-header">
-                    <h1>AI分析</h1>
-                </div>
-                
-                <div class="analysis-container">
-                    <div class="analysis-sidebar">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>分析配置</h3>
-                            </div>
-                            <div class="card-body">
-                                <div class="form-group">
-                                    <label>选择项目</label>
-                                    <select id="analysis-project" class="form-control">
-                                        <option value="">请选择项目</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label>AI引擎</label>
-                                    <select id="analysis-engine" class="form-control">
-                                        <option value="claude">Claude</option>
-                                        <option value="kimi">Kimi</option>
-                                        <option value="gemini">Gemini</option>
-                                    </select>
-                                </div>
-                                <div class="form-group">
-                                    <label>分析类型</label>
-                                    <select id="analysis-type" class="form-control">
-                                        <option value="code">代码分析</option>
-                                        <option value="security">安全审查</option>
-                                        <option value="performance">性能优化</option>
-                                        <option value="quality">代码质量</option>
-                                    </select>
-                                </div>
-                                <button class="btn btn-primary btn-block" id="btn-start-analysis">
-                                    <i class="fas fa-play"></i> 开始分析
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="analysis-main">
-                        <div class="card">
-                            <div class="card-header">
-                                <h3>分析结果</h3>
-                            </div>
-                            <div class="card-body">
-                                <div class="analysis-result" id="analysis-result">
-                                    <div class="placeholder">
-                                        <i class="fas fa-robot"></i>
-                                        <p>选择项目并开始分析</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
 
             <!-- 聊天会话页面 -->
             <div id="page-chat" class="page">
@@ -335,10 +274,10 @@
     </div>
 
     <script src="js/api.js"></script>
+    <script src="js/marked.min.js"></script>
     <script src="js/app.js"></script>
     <script src="js/chat.js"></script>
     <script src="js/projects.js"></script>
-    <script src="js/analysis.js"></script>
     <script src="js/config.js"></script>
 </body>
 </html>
